@@ -1,0 +1,9 @@
+#import-list { display: flex; align-items: flex-end; gap: 12px; }
+#import-list label { flex: 1; min-width: 0; }
+#import-list select { display: block; width: 100%; margin-top: 5px; padding: 7px; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+#import-remove { flex: none; padding-bottom: 7px; }
+.class-details { font-size: .85rem; color: var(--muted); }
+.class-details summary { cursor: pointer; }
+.class-details small { font-weight: 400; }
+.class-details .field-pair { margin-top: 8px; }
+#reference-file-name, #file-hint { overflow-wrap: anywhere; }

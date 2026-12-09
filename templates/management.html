@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · 智训批</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+  <style>
+    .role-desk{max-width:950px;margin:auto;padding:32px 20px 60px}.role-desk .panel{padding:22px;margin:16px 0}
+    .role-desk h1,.role-desk h2{margin:0 0 14px}.role-desk h2{font-size:1.15rem}
+    .role-login{max-width:420px;margin:60px auto!important}.mast-inner{justify-content:space-between}
+    .actions{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.actions input{max-width:140px}
+    .records{overflow-x:auto}.records table{border-collapse:collapse;width:100%;text-align:left}
+    .records td,.records th{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+    .records th{font-weight:600;color:var(--green)}.role-desk progress{width:100%}
+  </style>
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><div class="brand"><img src="/mark.svg" width="37" alt=""><strong>智训批</strong><span>{{ title }}</span></div>
+{% if not login %}<form method="post" action="{{ url_for('logout') }}"><button class="text-btn">退出登录</button></form>{% endif %}
+</div></header>
+<main class="role-desk">
+{% if login %}
+  <form method="post" class="panel form-body role-login">
+    <h1>{{ title }}登录</h1>
+    <label>账号<input name="username" required autocomplete="username"></label>
+    <label>密码<input type="password" name="password" required autocomplete="current-password"></label>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}<button class="btn primary">登录</button>
+  </form>
+{% elif admin %}
+  <h1>系统管理</h1>
+  <section class="panel"><h2>报告存储容量</h2>
+    <p>已用 {{ '{:,}'.format(used) }} 字节，共 {{ limit }} MiB（按报告正文计算）。</p>
+    <form class="actions form-body" action="{{ url_for('quota') }}" method="post"><label>分配容量（MiB）<input type="number" name="limit" value="{{ limit }}" min="1" required></label><button class="btn primary">保存容量</button></form>
+    {% if notice %}<p role="status">{{ notice }}</p>{% endif %}
+  </section>
+  <section class="panel"><h2>数据库备份</h2><form action="{{ url_for('backup') }}" method="post"><button class="btn plain">下载数据库备份</button></form></section>
+  <section class="panel records"><h2>操作日志</h2>
+    <table><thead><tr><th>时间</th><th>操作者</th><th>操作</th><th>详情</th></tr></thead><tbody>
+    {% for e in events %}<tr><td>{{ e.created }}</td><td>{{ e.actor }}</td><td>{{ e.action }}</td><td>{{ e.detail or '—' }}</td></tr>{% else %}<tr><td colspan="4">暂无记录</td></tr>{% endfor %}
+    </tbody></table>
+    {% if page > 1 %}<a href="{{ url_for('home', page=page-1) }}">上一页</a>{% endif %}
+    {% if more %}<a href="{{ url_for('home', page=page+1) }}">下一页</a>{% endif %}
+  </section>
+{% else %}
+  <h1>教学督导</h1>{% if class_name %}<p>{{ class_name }}</p>{% endif %}
+  <section class="panel"><h2>批改进度</h2><p>已批 {{ completed }} 份，共提交 {{ total }} 份，待批 {{ total-completed }} 份。</p>
+    <progress aria-label="批改进度" value="{{ completed }}" max="{{ total or 1 }}"></progress></section>
+  <section class="panel records"><h2>课程目标达成度</h2>
+    {% if attainment %}<p>取班级名单中每人最新一份报告，按目标统计已评报告的平均得分率。</p>
+    <table><thead><tr><th>课程目标</th><th>已评份数</th><th>达成度</th></tr></thead><tbody>
+      {% for name,count,rate in attainment %}<tr><td>{{ name }}</td><td>{{ count }}</td><td>{{ (rate|string + '%') if rate is not none else '待评价' }}</td></tr>{% endfor %}
+    </tbody></table>{% else %}<p>教师尚未在「批改参考答案」中填写课程目标。</p>{% endif %}
+  </section>
+  <section class="panel records"><h2>异常报告</h2>
+    {% if issues %}<table><thead><tr><th>报告</th><th>学生</th><th>异常原因</th></tr></thead><tbody>
+    {% for name,student,reason in issues %}<tr><td>{{ name }}</td><td>{{ student }}</td><td>{{ reason }}</td></tr>{% endfor %}
+    </tbody></table>{% else %}<p>暂无异常报告。</p>{% endif %}</section>
+{% endif %}
+</main></body></html>

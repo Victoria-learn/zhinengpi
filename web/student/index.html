@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智训批 · 学生端</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/student.css">
+  <script src="/student.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner student-width">
+    <div class="brand"><img src="/mark.svg" width="37" height="37" alt=""><strong>智训批</strong><span class="student-brand">学生端</span></div>
+    <button class="text-btn" id="logout" type="button" hidden>退出登录</button>
+  </div></header>
+  <main class="page student-width">
+    <p id="loading" class="loading" role="status">正在读取…</p>
+    <section id="login-view" class="panel login-panel" hidden>
+      <div class="login-title"><h1>学生登录</h1></div>
+      <form id="login-form" class="form-body">
+        <label>学号<input name="studentNo" required autocomplete="username"></label>
+        <label>个人提交码<input name="accessCode" type="password" required autocomplete="current-password"></label>
+        <p id="login-error" class="notice" role="alert" hidden></p>
+        <button type="submit" class="btn primary">登录</button>
+      </form>
+    </section>
+    <section id="desk" hidden>
+      <div class="page-head"><div><p id="profile"></p><h1>我的实训报告</h1></div><button type="button" id="compose" class="btn primary">提交报告</button></div>
+      <div class="student-columns">
+        <section class="panel">
+          <header class="student-head"><h2>我的提交</h2><span class="count" id="count"></span></header>
+          <div id="reports"></div>
+        </section>
+        <aside class="panel">
+          <header class="student-head"><h2>课程通知</h2></header>
+          <div class="notice-content"><p id="deadline"></p><div id="notices"></div></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <dialog id="submit-dialog" aria-labelledby="submit-heading">
+    <form id="submit-form" novalidate>
+      <header class="dialog-head"><h2 id="submit-heading">提交实训报告</h2><button type="button" id="close-submit" class="icon-btn" aria-label="关闭">×</button></header>
+      <div class="form-body">
+        <label class="file-zone" id="drop-zone"><strong>选择文件或拖入此处</strong><small>可多选 PDF、DOCX、TXT、PNG、JPG，每份最多 50 MB</small><input id="files" type="file" multiple accept=".pdf,.docx,.txt,.png,.jpg,.jpeg"></label>
+        <p id="read-progress" class="form-note" role="status" hidden></p>
+        <div class="draft-picker" id="draft-picker" hidden><label>切换报告<select id="draft-select"></select></label><button type="button" id="remove" class="text-btn">移除此份</button></div>
+        <label>报告标题<input name="title" required></label>
+        <label>报告正文<textarea name="text" required rows="7" placeholder="可直接粘贴正文。使用扫描件时，请核对识别出的数据和单位。"></textarea></label>
+        <p id="form-error" class="notice" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-foot"><button type="submit" class="btn primary" id="save">提交报告</button></footer>
+    </form>
+  </dialog>
+  <p id="toast" role="status" class="toast" hidden></p>
+</body>
+</html>

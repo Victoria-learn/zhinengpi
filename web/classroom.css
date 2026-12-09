@@ -1,0 +1,24 @@
+#teacher-nav { display: flex; gap: 3px; margin-right: auto; }
+#teacher-nav button { border: 0; padding: 7px 12px; border-radius: 7px; background: transparent; color: var(--muted); font-size: .89rem; white-space: nowrap; }
+#teacher-nav button[aria-current] { color: var(--green); background: #ebf2e9; font-weight: 650; }
+#teacher-nav button:hover { background: #f1f5ef; }
+.doc-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.doc-tools a { text-decoration: none; }
+.doc-tools a:hover { text-decoration: underline; }
+.ink-mark { color: inherit; background: #fbefeb; text-decoration: underline; text-decoration-color: #a8493d; text-underline-offset: 3px; }
+.breadcrumb #role-label { color: var(--muted); }
+.form-body .remember { display: flex; gap: 7px; align-items: center; font-weight: 400; }
+.form-body .remember input { width: auto; margin: 0; padding: 0; accent-color: var(--green); }
+#empty-reports { padding: clamp(32px, 5vw, 66px) 20px; }
+#empty-reports h2 { font-size: 1.16rem; }
+#review-history h3 { font-size: 1rem; }
+#review-history p { font-size: .82rem; margin-top: 8px; color: var(--muted); }
+@media (max-width: 1000px) { .mast .product-name { display: none; } }
+@media (max-width: 700px) {
+  .mast-inner { flex-wrap: wrap; gap: 0 8px; padding-top: 10px; padding-bottom: 7px; }
+  #teacher-nav { order: 3; flex-basis: 100%; margin-top: 7px; }
+  #teacher-nav button { flex: 1; padding: 5px; }
+  .document .tabbar { flex-wrap: wrap; }
+  .doc-tools { gap: 7px; }
+  .tabbar .view-buttons { gap: 12px; }
+}

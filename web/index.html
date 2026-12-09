@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164f40">
+  <title>智训批 · 教师工作台</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/imports.css">
+  <link rel="stylesheet" href="/collection.css">
+  <link rel="stylesheet" href="/analytics.css">
+  <link rel="stylesheet" href="/classroom.css">
+  <script src="/app.js?v=3" defer></script>
+  <script src="/imports.js?v=3" defer></script>
+  <script src="/collection.js" defer></script>
+  <script src="/analytics.js" defer></script>
+  <script src="/classroom.js?v=3" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand"><img src="/mark.svg" width="37" height="37" alt=""><strong>智训批</strong><span class="product-name">实训报告管理系统</span></div>
+      <nav id="teacher-nav" aria-label="教师工作台"><button type="button" data-page="grading" aria-current="page">报告批改</button><button type="button" data-page="collection">收交管理</button><button type="button" data-page="analytics">成绩分析</button></nav>
+      <div class="account"><button id="open-key" class="model-link" type="button"><i class="dot"></i><span id="model-label">DeepSeek</span><i data-icon="settings"></i></button><button id="teacher-logout" type="button" class="text-btn">退出登录</button></div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <div><div class="breadcrumb"><i data-icon="grid"></i>工程训练<span>/</span><span id="role-label">教师工作台</span></div><h1 id="page-title">报告批改</h1></div>
+      <button class="btn primary" id="open-upload" type="button" disabled><i data-icon="upload"></i>导入报告</button>
+    </div>
+    <div id="load-state" class="loading" role="status">正在读取报告…</div>
+    <div id="workspace" class="workspace" hidden>
+      <aside class="sidebar" aria-label="报告与参考答案">
+        <section class="panel report-index">
+          <header class="index-head"><h2>报告列表</h2><span id="list-count" class="count"></span></header>
+          <div id="report-list" class="report-list"></div>
+          <div class="progress-box"><div><span><i data-icon="progress"></i>批改进度</span><strong id="progress-text"></strong></div><progress id="progress" aria-label="批改进度"></progress></div>
+        </section>
+        <button class="reference-card" id="open-reference" type="button"><span class="reference-mark"><i data-icon="book"></i></span><span class="reference-label"><strong>批改参考答案</strong></span><i data-icon="chevron"></i></button>
+      </aside>
+      <section id="empty-reports" class="panel waiting-state" hidden><i data-icon="file"></i><h2>暂无报告</h2><p>收到学生提交或导入报告后，可在这里批改。</p></section>
+      <section id="report-document" class="panel document" aria-label="所选报告" hidden>
+        <header class="document-head">
+          <div class="doc-type"><i data-icon="file"></i>实训报告</div>
+          <h2 id="report-title"></h2>
+          <div class="metadata"><span><i data-icon="person"></i><span id="report-student"></span></span><span id="student-number-wrap"><i data-icon="card"></i><span id="report-number"></span></span><span id="report-class"></span></div>
+        </header>
+        <div class="tabbar"><div class="view-buttons" role="group" aria-label="切换报告视图"><button id="result-tab" class="view-button" type="button">批改结果</button><button id="text-tab" class="view-button" type="button">报告原文</button></div><div class="doc-tools"><button id="review" class="text-btn" type="button">教师复核</button><a id="download-report" class="text-btn">批注 PDF</a><button id="regrade" class="text-btn" type="button"><i data-icon="refresh"></i>重新批改</button></div></div>
+        <div id="doc-error" class="notice" role="alert" hidden></div>
+        <div id="result-view" class="doc-body"></div>
+        <div id="text-view" class="doc-body" hidden><h3 class="subheading"><i data-icon="align"></i>报告正文</h3><div class="report-text" id="report-text"></div></div>
+      </section>
+    </div>
+    <section id="collection-page" hidden></section>
+    <section id="analytics-page" hidden></section>
+  </main>
+  <dialog id="upload-dialog" aria-labelledby="upload-heading">
+    <form id="upload-form" novalidate>
+      <header class="dialog-head"><h2 id="upload-heading">导入实训报告</h2><button class="icon-btn" type="button" data-close aria-label="关闭"><i data-icon="close"></i></button></header>
+      <div class="form-body">
+        <label class="file-zone" id="file-zone"><i data-icon="upload"></i><strong id="file-hint">选择或拖入报告文件</strong><small>支持多选 PDF、DOCX、TXT、PNG、JPG，每份最多 50 MB</small><input type="file" id="report-file" multiple accept=".pdf,.docx,.txt,.png,.jpg,.jpeg"></label>
+        <div id="import-list" hidden><label>待提交文件<select id="import-current"></select></label><button type="button" id="import-remove" class="text-btn">移除此份</button></div>
+        <p id="import-status" class="form-note" role="status"></p>
+        <div class="field-pair"><label>学生姓名<input name="student" required autocomplete="off" placeholder="填写姓名"></label><label>学号 <small>选填</small><input name="studentNo" autocomplete="off" placeholder="填写学号"></label></div>
+        <label>报告标题<input name="title" required placeholder="填写实训报告名称"></label>
+        <details class="class-details"><summary>课程与班级 <small>选填</small></summary><div class="field-pair"><label>课程<input name="course" placeholder="填写课程名称"></label><label>班级<input name="className" placeholder="填写班级名称"></label></div></details>
+        <label>报告正文<textarea name="text" required rows="5" placeholder="可直接粘贴。导入图片或扫描件后，请核对识别出的数据和单位。"></textarea></label>
+        <p id="upload-error" class="notice" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-foot"><button class="btn plain" type="button" data-close>取消</button><button class="btn primary" type="submit" id="submit-upload">保存报告</button></footer>
+    </form>
+  </dialog>
+  <dialog id="reference-dialog" aria-labelledby="reference-heading">
+    <form id="reference-form">
+      <header class="dialog-head"><h2 id="reference-heading">批改参考答案</h2><button class="icon-btn" type="button" data-close aria-label="关闭"><i data-icon="close"></i></button></header>
+      <div class="form-body">
+        <label class="file-zone" id="reference-zone"><i data-icon="upload"></i><strong id="reference-file-name">导入参考答案</strong><small>PDF、Word（DOCX）、Markdown 或 TXT</small><input type="file" id="reference-file" accept=".pdf,.docx,.md,.txt"></label>
+        <label>答案与评分要点<textarea id="reference-input" rows="6" required></textarea></label>
+        <label>课程目标（选填，每行一个）<textarea id="course-goals" rows="2"></textarea></label><p id="reference-error" class="notice" role="alert" hidden></p></div>
+      <footer class="dialog-foot"><button class="btn plain" type="button" data-close>取消</button><button class="btn primary" type="submit">保存参考答案</button></footer>
+    </form>
+  </dialog>
+  <dialog id="key-dialog" class="key-dialog" aria-labelledby="key-heading">
+    <form id="key-form">
+      <header class="dialog-head"><h2 id="key-heading">DeepSeek 接口</h2><button class="icon-btn" type="button" data-close aria-label="关闭"><i data-icon="close"></i></button></header>
+      <div class="form-body"><p class="form-note" id="key-note"></p><label>API Key<input type="password" id="key-input" autocomplete="off" spellcheck="false" placeholder="sk-…"></label><label class="remember"><input type="checkbox" id="remember-key"> 在这台电脑加密记住新 Key</label><p class="notice" id="key-error" hidden></p></div>
+      <footer class="dialog-foot"><button class="btn plain" type="button" data-close>取消</button><button class="btn primary" type="submit" id="save-key">应用</button></footer>
+    </form>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-heading"><form id="review-form">
+    <header class="dialog-head"><h2 id="review-heading">教师复核</h2><button type="button" class="icon-btn" data-close aria-label="关闭"><i data-icon="close"></i></button></header>
+    <div class="form-body"><label>最终分数<input id="review-score" type="number" min="0" max="100" step="1" required></label><label>复核评语<textarea rows="4" id="review-summary" required></textarea></label><div id="review-history"></div><p id="review-error" class="notice" hidden></p></div>
+    <footer class="dialog-foot"><button type="button" class="btn plain" id="restore-review">恢复原批改</button><button type="submit" class="btn primary">保存复核</button></footer>
+  </form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

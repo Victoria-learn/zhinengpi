@@ -1,0 +1,37 @@
+.student-width { max-width: 1120px; }
+.student-brand { font-size: .85rem; color: var(--muted); border-left: 1px solid var(--line); padding-left: 14px; }
+.login-panel { width: min(430px, 100%); margin: clamp(40px, 12vh, 120px) auto 0; padding: 12px 10px 14px; }
+.login-title { padding: 17px 22px 0; }
+.login-title h1 { font-size: 1.8rem; }
+.login-title p, #profile { font-size: .9rem; color: var(--muted); margin-top: 4px; }
+.login-panel .btn { margin-top: 4px; }
+.student-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .48fr); gap: 16px; align-items: start; }
+.student-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.student-head h2 { font-size: 1rem; }
+.student-report + .student-report { border-top: 1px solid var(--line); }
+.student-report summary { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; cursor: pointer; list-style: none; padding: 15px 20px; }
+.student-report summary::-webkit-details-marker { display: none; }
+.student-report summary strong { overflow-wrap: anywhere; font-size: .98rem; }
+.student-report summary::after { content: "⌄"; color: var(--muted); }
+.student-report[open] summary::after { content: "⌃"; }
+.student-report summary span { flex-shrink: 0; margin-left: auto; font-size: .86rem; }
+.report-content { padding: 0 20px 18px; overflow-wrap: anywhere; }
+.report-content h3 { font-size: .92rem; margin: 11px 0 4px; }
+.report-content p, .report-content blockquote { font-size: .9rem; }
+.report-content blockquote { color: var(--green); border-left: 2px solid #bccfbb; padding-left: 9px; margin: 9px 0 3px; }
+.report-content .download { display: inline-block; color: var(--green); font-size: .9rem; margin-top: 10px; }
+.student-original { margin-top: 12px; font-size: .9rem; }
+.student-original summary { display: list-item; padding: 0; color: var(--muted); list-style: disclosure-closed; }
+.student-original[open] summary { list-style: disclosure-open; }
+.student-original summary::after, .student-original[open] summary::after { content: none; }
+.student-original p { white-space: pre-wrap; margin-top: 8px; }
+.notice-content, .empty-reports { padding: 16px 20px; font-size: .9rem; }
+.empty-reports, #deadline, .empty-notices, .notice-time { color: var(--muted); }
+.student-notice { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.notice-time { display: block; margin-top: 3px; font-size: .8rem; }
+.empty-notices { margin-top: 8px; }
+.draft-picker { display: flex; align-items: end; gap: 12px; }
+.draft-picker label { flex: 1; min-width: 0; }
+.draft-picker select { display: block; width: 100%; margin-top: 4px; padding: 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.draft-picker button { white-space: nowrap; }
+@media (max-width: 720px) { .student-columns { grid-template-columns: 1fr; } }
